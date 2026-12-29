@@ -29,6 +29,7 @@ all('[data-zoom]').forEach(b=>{
  if(b.classList.contains('photograph'))b.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#expand"/></svg>')
  b.onclick=()=>{
   group=all('[data-zoom]').filter(x=>x.dataset.zoom===b.dataset.zoom)
+  $('#prev').style.display=$('#next').style.display=group.length===1?'none':''
   focusReturn=b;show(group.indexOf(b));dialog.showModal()
  }
 })
@@ -56,7 +57,7 @@ if(!reduced && 'IntersectionObserver' in window){
    requestAnimationFrame(count)
   })
  }),{rootMargin:'0px 0px 25px 0px'})
- all('.chapter h2,.feature,.note-pair,.builds article,.proofs figure,.study-list,.records,.after,.game,.plans article').forEach(el=>{
+ all('.chapter h2,.feature,.note-pair,.builds article,.proofs figure,.study-list,.records,.after,.plans article').forEach(el=>{
   el.classList.add('reveal');reveal.observe(el)
  })
 }
